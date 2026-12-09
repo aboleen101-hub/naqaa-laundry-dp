@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نقاء لغسيل الحرامات — بوابة الإدارة</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #0f766e;
+      --primary-hover: #115e59;
+      --primary-soft: #f0fdfa;
+      --primary-border: #99f6e4;
+      --info-bg: #e0f2fe;
+      --info-ink: #0369a1;
+      --ok-bg: #dcfce7;
+      --ok-ink: #15803d;
+      --err-bg: #fee2e2;
+      --err-ink: #b91c1c;
+      --warn-bg: #fef3c7;
+      --warn-ink: #92400e;
+      --radius: 14px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .container { max-width: 980px; margin: 0 auto; padding: 14px; }
+
+    .app-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .brand-title { margin: 0; font-size: 21px; font-weight: 800; color: var(--ink); }
+    .brand-sub { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+
+    button, input, select, textarea { font-family: inherit; font-size: 14px; }
+
+    button {
+      cursor: pointer;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink);
+      padding: 9px 14px;
+      font-weight: 700;
+      transition: background-color 0.15s ease, transform 0.08s ease;
+    }
+
+    button:active { transform: scale(0.98); }
+    button:hover { background: #e2e8f0; }
+
+    button.btn-primary { background: var(--primary); border-color: var(--primary); color: #ffffff; }
+    button.btn-primary:hover { background: var(--primary-hover); }
+
+    button.btn-info { background: var(--info-bg); border-color: #bae6fd; color: var(--info-ink); }
+    button.btn-ok { background: var(--ok-bg); border-color: #bbf7d0; color: var(--ok-ink); }
+    button.btn-danger { background: var(--err-bg); border-color: #fecaca; color: var(--err-ink); }
+
+    button.stage-btn.is-active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.2);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .card h2, .card h3 { margin: 0 0 12px; font-size: 16px; font-weight: 800; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="number"],
+    input[type="password"],
+    input[type="url"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      background: #ffffff;
+      color: var(--ink);
+    }
+
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); }
+    textarea { min-height: 70px; resize: vertical; }
+
+    .option-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-alt);
+    }
+
+    .option-check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .option-check input { width: 18px; height: 18px; cursor: pointer; }
+
+    .order-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      background: #fcfcfd;
+      margin-bottom: 12px;
+    }
+
+    .order-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .stage-pill {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      background: var(--info-bg);
+      color: var(--info-ink);
+    }
+
+    .sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .sync-badge.cloud-ok { background: var(--ok-bg); color: var(--ok-ink); }
+    .sync-badge.cloud-local { background: var(--warn-bg); color: var(--warn-ink); }
+    .sync-badge.cloud-err { background: var(--err-bg); color: var(--err-ink); }
+
+    .action-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .media-tile {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px;
+      background: #ffffff;
+      font-size: 12px;
+    }
+
+    .media-tile img, .media-tile video {
+      width: 100%;
+      height: 115px;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+      background: #000000;
+    }
+
+    .thread-box { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border); }
+
+    .thread-msg {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    .muted { color: var(--muted); font-size: 13px; }
+
+    .notice {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .notice.ok { background: var(--ok-bg); color: var(--ok-ink); }
+    .notice.err { background: var(--err-bg); color: var(--err-ink); }
+    .notice.warn { background: var(--warn-bg); color: var(--warn-ink); }
+
+    .portal-banner {
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #fef3c7;
+      border: 1px solid #fde68a;
+      color: #92400e;
+    }
+
+    .code-box {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 10px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      overflow-x: auto;
+      white-space: pre;
+      direction: ltr;
+      text-align: left;
+      margin-top: 8px;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="app-header">
+      <div>
+        <h1 class="brand-title">نقاء لغسيل الحرامات — بوابة الإدارة</h1>
+        <p class="brand-sub">إدارة جميع الطلبات وتحديث المراحل وحفظ الصور والفيديو والتحديثات والردود مع المزامنة السحابية</p>
+      </div>
+      <div id="adminSyncBadge" class="sync-badge cloud-local">تخزين محلي (بانتظار ربط السحابة)</div>
+    </header>
+
+    <div class="portal-banner">
+      <span>لوحة إدارة كاملة: تعرض جميع طلبات الزبائن وتتيح تحديث الحالة وحفظ الصور والفيديو والردود.</span>
+      <span id="adminLastSyncText" class="muted">آخر مزامنة: لم تتم بعد</span>
+    </div>
+
+    <section id="adminLockCard" class="card">
+      <h2>دخول إدارة المغسلة</h2>
+      <p class="muted">أدخل الرمز السري للوصول إلى جميع الطلبات وأدوات الإدارة (الرمز الافتراضي: 1234).</p>
+      <div style="max-width:340px;">
+        <label for="inputAdminPin">الرمز السري للإدارة</label>
+        <input id="inputAdminPin" type="password" autocomplete="current-password" placeholder="****" />
+        <div class="action-bar">
+          <button id="btnUnlockAdmin" type="button" class="btn-primary">دخول الإدارة</button>
+          <button id="btnResetDefaultPin" type="button">استعادة الرمز 1234</button>
+        </div>
+      </div>
+      <div id="adminPinNotice"></div>
+    </section>
+
+    <section id="adminDashboardCard" class="hidden">
+      <div class="card">
+        <div class="order-top">
+          <h2 style="margin:0;">ربط السحابة والمزامنة والأمان</h2>
+          <div class="action-bar" style="margin:0;">
+            <button id="btnSyncNowAdmin" type="button" class="btn-info">مزامنة الآن</button>
+            <button id="btnLockAdmin" type="button">قفل الإدارة</button>
+          </div>
+        </div>
+
+        <div class="form-grid" style="margin-top:14px;">
+          <div>
+            <label for="selectCloudProvider">نوع الخدمة السحابية</label>
+            <select id="selectCloudProvider">
+              <option value="custom">Endpoint / خادم خاص (GET &amp; POST JSON / Apps Script)</option>
+              <option value="firebase">Firebase Firestore REST API (بدون سيرفر وسيط)</option>
+            </select>
+          </div>
+          <div>
+            <label for="inputCloudRoom">معرّف الغرفة / الفرع (Room ID)</label>
+            <input id="inputCloudRoom" type="text" placeholder="naqaa-main" />
+          </div>
+        </div>
+
+        <div id="customCloudFields" class="form-grid" style="margin-top:10px;">
+          <div>
+            <label for="inputCloudEndpoint">رابط خدمة المزامنة (Endpoint URL)</label>
+            <input id="inputCloudEndpoint" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
+          </div>
+          <div>
+            <label for="inputCloudApiKey">مفتاح الوصول السحابي (اختياري)</label>
+            <input id="inputCloudApiKey" type="password" placeholder="API Key / Token" />
+          </div>
+        </div>
+
+        <div id="firebaseCloudFields" class="form-grid hidden" style="margin-top:10px;">
+          <div>
+            <label for="inputFirebaseProjectId">Firebase Project ID</label>
+            <input id="inputFirebaseProjectId" type="text" placeholder="my-naqaa-project" />
+          </div>
+          <div>
+            <label for="inputFirebaseApiKey">Firebase Web API Key (اختياري)</label>
+            <input id="inputFirebaseApiKey" type="password" placeholder="AIza..." />
+          </div>
+          <div>
+            <label for="inputFirebaseCollection">اسم المجموعة (Collection)</label>
+            <input id="inputFirebaseCollection" type="text" placeholder="naqaa_orders" />
+          </div>
+        </div>
+
+        <div class="action-bar">
+          <button id="btnSaveCloudConfig" type="button" class="btn-primary">حفظ إعدادات السحابة واختبار المزامنة</button>
+          <button id="btnToggleCloudHelp" type="button">عرض قالب الـ Endpoint السريع</button>
+        </div>
+        <div id="cloudConfigNotice"></div>
+
+        <div id="cloudHelpBox" class="hidden" style="margin-top:12px;">
+          <p class="muted" style="margin:0;">
+            يدعم الرابط <code>GET ?room=...</code> لإرجاع <code>{ "orders": [...] }</code> و<code>POST ?room=...</code> لاستقبال <code>{ "roomId": "...", "orders": [...] }</code>.
+          </p>
+          <div class="code-box">// مثال سريع باستخدام Node.js + Express (في الذاكرة للتجربة):
+app.get('/api/orders', (req, res) => {
+  const room = req.query.room || 'naqaa-main';
+  res.json({ roomId: room, orders: store[room] || [] });
+});
+app.post('/api/orders', (req, res) => {
+  const room = req.query.room || req.body.roomId || 'naqaa-main';
+  store[room] = Array.isArray(req.body.orders) ? req.body.orders : [];
+  res.json({ ok: true, count: store[room].length });
+});</div>
+        </div>
+
+        <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;" />
+
+        <h3 style="margin:0 0 8px;">الربط التلقائي عبر GitHub (مزامنة تلقائية عند كل تغيير ودوريًا)</h3>
+        <p class="muted" style="margin:0 0 10px;">
+          يتم حفظ الطلبات وتحديثاتها والصور والفيديو والرسائل والتقييمات تلقائياً في ملف JSON داخل مستودع GitHub (مثل <code>data/orders.json</code>) مع إمكانية النشر التلقائي عبر GitHub Pages / Actions.
+        </p>
+
+        <div class="option-row" style="margin-bottom:10px;">
+          <label class="option-check">
+            <input id="checkGithubAutoSync" type="checkbox" />
+            <span>تفعيل المزامنة التلقائية عبر GitHub</span>
+          </label>
+          <span class="muted">يتطلب Personal Access Token بصلاحية Contents (Read &amp; Write) للرفع التلقائي</span>
+        </div>
+
+        <div class="form-grid">
+          <div>
+            <label for="inputGithubOwner">اسم الحساب أو المنظمة (Owner)</label>
+            <input id="inputGithubOwner" type="text" placeholder="مثال: aboleen101-hub" />
+          </div>
+          <div>
+            <label for="inputGithubRepo">اسم المستودع (Repository)</label>
+            <input id="inputGithubRepo" type="text" placeholder="مثال: naqaa-laundry-dp" />
+          </div>
+          <div>
+            <label for="inputGithubBranch">الفرع (Branch)</label>
+            <input id="inputGithubBranch" type="text" placeholder="main" />
+          </div>
+          <div>
+            <label for="inputGithubDataPath">مسار ملف البيانات (JSON Path)</label>
+            <input id="inputGithubDataPath" type="text" placeholder="data/orders.json" />
+          </div>
+          <div>
+            <label for="inputGithubToken">GitHub Personal Access Token</label>
+            <input id="inputGithubToken" type="password" placeholder="github_pat_..." />
+          </div>
+        </div>
+
+        <div class="action-bar">
+          <button id="btnSaveGithubConfig" type="button" class="btn-primary">حفظ ربط GitHub وبدء المزامنة التلقائية</button>
+          <button id="btnSyncGithubNow" type="button" class="btn-info">مزامنة GitHub الآن</button>
+          <button id="btnToggleGithubWorkflow" type="button">عرض ملف GitHub Actions للنشر التلقائي</button>
+        </div>
+        <div id="githubConfigNotice"></div>
+
+        <div id="githubWorkflowBox" class="hidden" style="margin-top:12px;">
+          <p class="muted" style="margin:0;">
+            أضف هذا الملف في مستودعك بالمسار <code>.github/workflows/deploy.yml</code> لرفع وتحديث واجهات التطبيق تلقائياً عند أي <code>push</code> إلى الفرع <code>main</code>:
+          </p>
+          <div class="code-box">name: Deploy Naqaa App to GitHub Pages
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-pages@v4
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+      - id: deployment
+        uses: actions/deploy-pages@v4</div>
+        </div>
+
+        <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;" />
+
+        <div class="form-grid">
+          <div>
+            <label for="inputNewPin">تغيير رمز الدخول للإدارة (4 أرقام فأكثر)</label>
+            <input id="inputNewPin" type="password" placeholder="رمز جديد" />
+            <div class="action-bar">
+              <button id="btnChangePin" type="button" class="btn-primary">تحديث الرمز</button>
+            </div>
+            <div id="pinUpdateNotice"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>جميع طلبات الزبائن ومتابعة التنفيذ وحفظ الوسائط والتحديثات</h3>
+        <div id="adminOrdersContainer"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const ORDERS_KEY = 'naqaa_laundry_orders_cloud_v21';
+      const CLOUD_CFG_KEY = 'naqaa_laundry_cloud_cfg_v21';
+      const PIN_KEY = 'naqaa_laundry_pin_v21';
+      const GITHUB_CFG_KEY = 'naqaa_laundry_github_cfg_v22';
+      const DEFAULT_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx5hf9iPw67ngWnWN3OGCXumnyXSONfkSwVadDLy3i5LzZYBL7Sy64hAExUH90XwNT2/exec';
+      const STAGES = ['تم الاستلام', 'قيد الغسيل', 'جاهز للتسليم', 'تم التسليم'];
+      const POLL_INTERVAL_MS = 12000;
+
+      const memoryStore = new Map();
+
+      function storageGet(key) {
+        try {
+          const val = window.localStorage.getItem(key);
+          if (val !== null) return val;
+        } catch (_) {}
+        return memoryStore.has(key) ? memoryStore.get(key) : null;
+      }
+
+      function storageSet(key, val) {
+        memoryStore.set(key, String(val));
+        try {
+          window.localStorage.setItem(key, String(val));
+        } catch (_) {}
+      }
+
+      function defaultCloudConfig() {
+        return {
+          provider: 'custom',
+          endpointUrl: DEFAULT_APPS_SCRIPT_URL,
+          apiKey: '',
+          roomId: 'naqaa-main',
+          firebaseProjectId: '',
+          firebaseApiKey: '',
+          firebaseCollection: 'naqaa_orders'
+        };
+      }
+
+      function normalizeCloudConfig(raw) {
+        const d = defaultCloudConfig();
+        const r = raw && typeof raw === 'object' ? raw : {};
+        const hasSaved = Object.keys(r).length > 0;
+        const endpointUrl = hasSaved
+          ? String(r.endpointUrl || '').trim()
+          : d.endpointUrl;
+        return {
+          provider: r.provider === 'firebase' ? 'firebase' : 'custom',
+          endpointUrl,
+          apiKey: String(r.apiKey || '').trim(),
+          roomId: String(r.roomId || d.roomId).trim() || 'naqaa-main',
+          firebaseProjectId: String(r.firebaseProjectId || '').trim(),
+          firebaseApiKey: String(r.firebaseApiKey || '').trim(),
+          firebaseCollection: String(r.firebaseCollection || 'naqaa_orders').trim() || 'naqaa_orders'
+        };
+      }
+
+      function hasCloudConfigured(cfg) {
+        const c = normalizeCloudConfig(cfg);
+        return c.provider === 'firebase' ? Boolean(c.firebaseProjectId) : Boolean(c.endpointUrl);
+      }
+
+      function defaultGithubConfig() {
+        return {
+          enabled: false,
+          owner: 'aboleen101-hub',
+          repo: 'naqaa-laundry-dp',
+          branch: 'main',
+          dataPath: 'data/orders.json',
+          token: ''
+        };
+      }
+
+      function normalizeGithubConfig(raw) {
+        const d = defaultGithubConfig();
+        const r = raw && typeof raw === 'object' ? raw : {};
+        return {
+          enabled: Boolean(r.enabled),
+          owner: String(r.owner !== undefined ? r.owner : d.owner).trim(),
+          repo: String(r.repo !== undefined ? r.repo : d.repo).trim(),
+          branch: String(r.branch || d.branch).trim() || 'main',
+          dataPath: String(r.dataPath || d.dataPath).trim().replace(/^\/+/, '') || 'data/orders.json',
+          token: String(r.token || '').trim()
+        };
+      }
+
+      function hasGithubConfigured(cfg) {
+        const c = normalizeGithubConfig(cfg);
+        return Boolean(c.owner && c.repo && c.dataPath);
+      }
+
+      function mergeOrderLists(localList, remoteList) {
+        const byId = new Map();
+        const addOrMerge = (item) => {
+          if (!item || !item.id) return;
+          const prev = byId.get(item.id);
+          if (!prev) {
+            byId.set(item.id, item);
+            return;
+          }
+          const prevTs = Number(prev.updatedAt) || 0;
+          const nextTs = Number(item.updatedAt) || 0;
+          const winner = nextTs >= prevTs ? item : prev;
+          const loser = nextTs >= prevTs ? prev : item;
+
+          const mergedComments = [];
+          const seenMsg = new Set();
+          for (const c of [...(loser.comments || []), ...(winner.comments || [])]) {
+            const key = `${c.author \vert{}\vert{} ''}\vert{}${c.text || ''}|${c.at \vert{}\vert{} ''}`; if (!seenMsg.has(key)) { seenMsg.add(key); mergedComments.push(c); } }  const mergedMedia = []; const seenMedia = new Set(); for (const m of [...(loser.media \vert{}\vert{} []), ...(winner.media \vert{}\vert{} [])]) { const mKey = m.id \vert{}\vert{} `${m.type}|${m.name}\vert{}${m.addedAt}`;
+            if (!seenMedia.has(mKey)) {
+              seenMedia.add(mKey);
+              mergedMedia.push(m);
+            }
+          }
+
+          byId.set(item.id, {
+            ...loser,
+            ...winner,
+            comments: mergedComments,
+            media: mergedMedia,
+            rating: winner.rating !== null && winner.rating !== undefined ? winner.rating : loser.rating,
+            updatedAt: Math.max(prevTs, nextTs)
+          });
+        };
+
+        (Array.isArray(localList) ? localList : []).forEach(addOrMerge);
+        (Array.isArray(remoteList) ? remoteList : []).forEach(addOrMerge);
+
+        return Array.from(byId.values()).sort((a, b) => (Number(b.updatedAt) || 0) - (Number(a.updatedAt) || 0));
+      }
+
+      function buildEndpointUrl(cfg) {
+        const base = String(cfg.endpointUrl || '').trim();
+        const sep = base.includes('?') ? '&' : '?';
+        const params = [`room=${encodeURIComponent(cfg.roomId \vert{}\vert{} 'naqaa-main')}`]; if (cfg.apiKey) params.push(`key=${encodeURIComponent(cfg.apiKey)}`);
+        return `${base}${sep}${params.join('&')}`; }  async function pullOrdersFromEndpoint(cfgRaw) { const cfg = normalizeCloudConfig(cfgRaw); if (cfg.provider !== 'custom' \vert{}\vert{} !cfg.endpointUrl) { return { ok: false, orders: [], reason: 'no-endpoint' }; } const headers = {}; if (cfg.apiKey) headers.Authorization = `Bearer ${cfg.apiKey}`;
+        const res = await fetch(buildEndpointUrl(cfg), { method: 'GET', headers, cache: 'no-store' });
+        if (!res.ok) throw new Error('Endpoint GET HTTP ' + res.status);
+        const text = await res.text();
+        let parsed = {};
+        try {
+          parsed = JSON.parse(text);
+        } catch (_) {
+          parsed = {};
+        }
+        const orders = Array.isArray(parsed)
+          ? parsed
+          : (Array.isArray(parsed && parsed.orders) ? parsed.orders : []);
+        return { ok: true, orders };
+      }
+
+      async function pushOrdersToEndpoint(cfgRaw, ordersToPush) {
+        const cfg = normalizeCloudConfig(cfgRaw);
+        if (cfg.provider !== 'custom' || !cfg.endpointUrl) {
+          return { ok: false, reason: 'no-endpoint' };
+        }
+        const payload = {
+          roomId: cfg.roomId || 'naqaa-main',
+          updatedAt: new Date().toISOString(),
+          orders: Array.isArray(ordersToPush) ? ordersToPush : []
+        };
+        const res = await fetch(buildEndpointUrl(cfg), {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error('Endpoint POST HTTP ' + res.status);
+        return { ok: true };
+      }
+
+      function encodeBase64Utf8(str) {
+        const bytes = new TextEncoder().encode(str);
+        let bin = '';
+        for (let i = 0; i < bytes.length; i += 1) {
+          bin += String.fromCharCode(bytes[i]);
+        }
+        return btoa(bin);
+      }
+
+      function decodeBase64Utf8(b64) {
+        const clean = String(b64 || '').replace(/\s+/g, '');
+        const bin = atob(clean);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i += 1) {
+          bytes[i] = bin.charCodeAt(i);
+        }
+        return new TextDecoder().decode(bytes);
+      }
+
+      function buildGithubContentsApiUrl(cfg) {
+        const encodedPath = cfg.dataPath
+          .split('/')
+          .filter(Boolean)
+          .map((seg) => encodeURIComponent(seg))
+          .join('/');
+        const refParam = cfg.branch ? `?ref=${encodeURIComponent(cfg.branch)}` : ''; return `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${encodedPath}${refParam}`; }  function buildGithubRawUrl(cfg) { const encodedPath = cfg.dataPath .split('/') .filter(Boolean) .map((seg) => encodeURIComponent(seg)) .join('/'); return `https://raw.githubusercontent.com/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/${encodeURIComponent(cfg.branch)}/${encodedPath}?t=${Date.now()}`;
+      }
+
+      async function pullOrdersFromGithub(cfgRaw) {
+        const cfg = normalizeGithubConfig(cfgRaw);
+        if (!hasGithubConfigured(cfg)) {
+          return { ok: false, orders: [], sha: null, source: 'none' };
+        }
+
+        const headers = { Accept: 'application/vnd.github+json' };
+        if (cfg.token) headers.Authorization = `Bearer ${cfg.token}`;  const apiUrl = buildGithubContentsApiUrl(cfg); const res = await fetch(apiUrl, { method: 'GET', headers, cache: 'no-store' });  if (res.status === 404) { return { ok: true, orders: [], sha: null, source: 'github-new' }; }  if (!res.ok) { const rawRes = await fetch(buildGithubRawUrl(cfg), { method: 'GET', cache: 'no-store' }); if (rawRes.status === 404) { return { ok: true, orders: [], sha: null, source: 'github-raw-new' }; } if (rawRes.ok) { const rawText = await rawRes.text(); let parsedRaw = []; try { const j = JSON.parse(rawText); parsedRaw = Array.isArray(j) ? j : (Array.isArray(j && j.orders) ? j.orders : []); } catch (_) { parsedRaw = []; } return { ok: true, orders: parsedRaw, sha: null, source: 'github-raw' }; } throw new Error('GitHub GET HTTP ' + res.status); }  const data = await res.json(); let orders = []; if (data && data.content) { const decoded = decodeBase64Utf8(data.content); const parsed = JSON.parse(decoded); orders = Array.isArray(parsed) ? parsed : (Array.isArray(parsed && parsed.orders) ? parsed.orders : []); } return { ok: true, orders, sha: data && data.sha ? data.sha : null, source: 'github-api' }; }  async function pushOrdersToGithub(cfgRaw, ordersToPush, knownSha) { const cfg = normalizeGithubConfig(cfgRaw); if (!hasGithubConfigured(cfg)) return { ok: false, reason: 'not-configured' }; if (!cfg.token) return { ok: false, reason: 'missing-token' };  let sha = knownSha \vert{}\vert{} null; const headers = { Accept: 'application/vnd.github+json', Authorization: `Bearer ${cfg.token}`,
+          'Content-Type': 'application/json'
+        };
+
+        const apiUrl = buildGithubContentsApiUrl(cfg);
+        if (!sha) {
+          const checkRes = await fetch(apiUrl, { method: 'GET', headers, cache: 'no-store' });
+          if (checkRes.ok) {
+            const checkData = await checkRes.json();
+            sha = checkData && checkData.sha ? checkData.sha : null;
+          }
+        }
+
+        const payloadObj = {
+          updatedAt: new Date().toISOString(),
+          orders: Array.isArray(ordersToPush) ? ordersToPush : []
+        };
+        const contentB64 = encodeBase64Utf8(JSON.stringify(payloadObj, null, 2));
+        const body = {
+          message: `Sync Naqaa orders (${(ordersToPush || []).length})`,
+          content: contentB64,
+          branch: cfg.branch
+        };
+        if (sha) body.sha = sha;
+
+        const putRes = await fetch(apiUrl, {
+          method: 'PUT',
+          headers,
+          body: JSON.stringify(body)
+        });
+
+        if (putRes.status === 409) {
+          const latest = await pullOrdersFromGithub(cfg);
+          const merged = mergeOrderLists(ordersToPush, latest.orders);
+          const retryBody = {
+            message: `Retry sync Naqaa orders (${merged.length})`,
+            content: encodeBase64Utf8(JSON.stringify({ updatedAt: new Date().toISOString(), orders: merged }, null, 2)),
+            branch: cfg.branch
+          };
+          if (latest.sha) retryBody.sha = latest.sha;
+          const retryRes = await fetch(apiUrl, {
+            method: 'PUT',
+            headers,
+            body: JSON.stringify(retryBody)
+          });
+          if (!retryRes.ok) throw new Error('GitHub PUT retry HTTP ' + retryRes.status);
+          const retryJson = await retryRes.json();
+          return { ok: true, sha: retryJson && retryJson.content ? retryJson.content.sha : null, orders: merged };
+        }
+
+        if (!putRes.ok) throw new Error('GitHub PUT HTTP ' + putRes.status);
+        const putJson = await putRes.json();
+        return { ok: true, sha: putJson && putJson.content ? putJson.content.sha : null, orders: ordersToPush };
+      }
+
+      const state = {
+        githubConfig: defaultGithubConfig(),
+        githubSha: null,
+        orders: [],
+        adminUnlocked: false,
+        cloudConfig: defaultCloudConfig(),
+        lastSyncLabel: ''
+      };
+
+      function $(id) { return document.getElementById(id); }
+
+      function escapeHtml(value) {
+        return String(value ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function nowLabel() { return new Date().toLocaleString('ar-JO'); }
+
+      function setSyncIndicator(status, message, mode) {
+        if (message) state.lastSyncLabel = message;
+        const badge = $('adminSyncBadge');
+        const lastText = $('adminLastSyncText');
+        if (!badge || !lastText) return;
+
+        badge.classList.remove('cloud-ok', 'cloud-local', 'cloud-err');
+        if (status === 'cloud') {
+          badge.classList.add('cloud-ok');
+          badge.textContent = mode === 'github' ? 'متصل بـ GitHub' : 'متصل بالسحابة (Apps Script)';
+        } else if (status === 'error') {
+          badge.classList.add('cloud-err');
+          badge.textContent = 'تعذر الاتصال بالسحابة (محلي)';
+        } else {
+          badge.classList.add('cloud-local');
+          badge.textContent = 'تخزين محلي (بانتظار ربط السحابة)';
+        }
+        lastText.textContent = state.lastSyncLabel ? `آخر مزامنة: ${state.lastSyncLabel}` : 'وضع التخزين المحلي نشط'; }  function toggleProviderFields() { const provider = $('selectCloudProvider') ? $('selectCloudProvider').value : 'custom'; const isFirebase = provider === 'firebase'; if ($('customCloudFields')) $('customCloudFields').classList.toggle('hidden', isFirebase); if ($('firebaseCloudFields')) $('firebaseCloudFields').classList.toggle('hidden', !isFirebase); }  function loadGithubConfig() { try { const raw = JSON.parse(storageGet(GITHUB_CFG_KEY) \vert{}\vert{} '{}'); state.githubConfig = normalizeGithubConfig(raw); } catch (_) { state.githubConfig = defaultGithubConfig(); } }  function readGithubConfigFromInputs() { return normalizeGithubConfig({ enabled: Boolean($('checkGithubAutoSync') && $('checkGithubAutoSync').checked), owner: $('inputGithubOwner') ? $('inputGithubOwner').value.trim() : 'aboleen101-hub', repo: $('inputGithubRepo') ? $('inputGithubRepo').value.trim() : 'naqaa-laundry-dp', branch: $('inputGithubBranch') ? $('inputGithubBranch').value.trim() : 'main', dataPath: $('inputGithubDataPath') ? $('inputGithubDataPath').value.trim() : 'data/orders.json', token: $('inputGithubToken') ? $('inputGithubToken').value.trim() : '' }); }  function populateGithubInputs() { if ($('checkGithubAutoSync')) $('checkGithubAutoSync').checked = Boolean(state.githubConfig.enabled); if ($('inputGithubOwner')) $('inputGithubOwner').value = state.githubConfig.owner; if ($('inputGithubRepo')) $('inputGithubRepo').value = state.githubConfig.repo; if ($('inputGithubBranch')) $('inputGithubBranch').value = state.githubConfig.branch; if ($('inputGithubDataPath')) $('inputGithubDataPath').value = state.githubConfig.dataPath; if ($('inputGithubToken')) $('inputGithubToken').value = state.githubConfig.token; }  function loadCloudConfig() { loadGithubConfig(); try { const raw = JSON.parse(storageGet(CLOUD_CFG_KEY) \vert{}\vert{} '{}'); state.cloudConfig = normalizeCloudConfig(raw); } catch (_) { state.cloudConfig = defaultCloudConfig(); } }  function readCloudConfigFromInputs() { return normalizeCloudConfig({ provider: $('selectCloudProvider') ? $('selectCloudProvider').value : 'custom', roomId: $('inputCloudRoom') ? $('inputCloudRoom').value.trim() : 'naqaa-main', endpointUrl: $('inputCloudEndpoint') ? $('inputCloudEndpoint').value.trim() : '', apiKey: $('inputCloudApiKey') ? $('inputCloudApiKey').value.trim() : '', firebaseProjectId: $('inputFirebaseProjectId') ? $('inputFirebaseProjectId').value.trim() : '', firebaseApiKey: $('inputFirebaseApiKey') ? $('inputFirebaseApiKey').value.trim() : '', firebaseCollection: $('inputFirebaseCollection') ? $('inputFirebaseCollection').value.trim() : 'naqaa_orders' }); }  function populateCloudInputs() { if ($('selectCloudProvider')) $('selectCloudProvider').value = state.cloudConfig.provider; if ($('inputCloudRoom')) $('inputCloudRoom').value = state.cloudConfig.roomId; if ($('inputCloudEndpoint')) $('inputCloudEndpoint').value = state.cloudConfig.endpointUrl; if ($('inputCloudApiKey')) $('inputCloudApiKey').value = state.cloudConfig.apiKey; if ($('inputFirebaseProjectId')) $('inputFirebaseProjectId').value = state.cloudConfig.firebaseProjectId; if ($('inputFirebaseApiKey')) $('inputFirebaseApiKey').value = state.cloudConfig.firebaseApiKey; if ($('inputFirebaseCollection')) $('inputFirebaseCollection').value = state.cloudConfig.firebaseCollection; toggleProviderFields(); }  function loadInitialState() { loadCloudConfig(); try { const parsed = JSON.parse(storageGet(ORDERS_KEY) \vert{}\vert{} '[]'); state.orders = Array.isArray(parsed) ? parsed : []; } catch (_) { state.orders = []; }  if (!storageGet(PIN_KEY)) { storageSet(PIN_KEY, '1234'); } const activeCloud = state.githubConfig.enabled && hasGithubConfigured(state.githubConfig) ? 'github' : (state.cloudConfig.provider === 'custom' && state.cloudConfig.endpointUrl ? 'endpoint' : 'local'); setSyncIndicator(activeCloud === 'local' ? 'local' : 'cloud', '', activeCloud); }  function persistOrdersLocal() { storageSet(ORDERS_KEY, JSON.stringify(state.orders)); }  async function syncEndpointAuto(shouldPush) { loadCloudConfig(); if (state.cloudConfig.provider !== 'custom' \vert{}\vert{} !state.cloudConfig.endpointUrl) { return { ok: false, reason: 'no-endpoint' }; } try { const pulled = await pullOrdersFromEndpoint(state.cloudConfig); if (pulled.ok) { state.orders = mergeOrderLists(state.orders, pulled.orders); persistOrdersLocal(); } if (shouldPush) { await pushOrdersToEndpoint(state.cloudConfig, state.orders); } setSyncIndicator('cloud', nowLabel(), 'endpoint'); if (state.adminUnlocked) renderAdminOrders(); return { ok: true, count: state.orders.length }; } catch (err) { setSyncIndicator('error', nowLabel()); return { ok: false, reason: err && err.message ? err.message : 'endpoint-error' }; } }  async function syncGithubAuto(shouldPush) { loadGithubConfig(); if (!state.githubConfig.enabled \vert{}\vert{} !hasGithubConfigured(state.githubConfig)) { return { ok: false, reason: 'disabled' }; } try { const pulled = await pullOrdersFromGithub(state.githubConfig); if (pulled.ok) { state.githubSha = pulled.sha; state.orders = mergeOrderLists(state.orders, pulled.orders); persistOrdersLocal(); } if (shouldPush) { if (!state.githubConfig.token) { setSyncIndicator('error', nowLabel()); return { ok: false, reason: 'missing-token' }; } const pushed = await pushOrdersToGithub(state.githubConfig, state.orders, state.githubSha); if (!pushed.ok) { setSyncIndicator('error', nowLabel()); return pushed; } if (pushed.sha) state.githubSha = pushed.sha; if (Array.isArray(pushed.orders)) { state.orders = pushed.orders; persistOrdersLocal(); } setSyncIndicator('cloud', nowLabel(), 'github'); if (state.adminUnlocked) renderAdminOrders(); return { ok: true }; } setSyncIndicator('cloud', nowLabel(), 'github'); if (state.adminUnlocked) renderAdminOrders(); return { ok: true }; } catch (err) { setSyncIndicator('error', nowLabel()); return { ok: false, reason: err && err.message ? err.message : 'github-error' }; } }  async function syncAllActiveSources(shouldPush) { loadCloudConfig(); let endpointRes = null; let githubRes = null;  if (state.cloudConfig.provider === 'custom' && state.cloudConfig.endpointUrl) { endpointRes = await syncEndpointAuto(shouldPush); } if (state.githubConfig.enabled && hasGithubConfigured(state.githubConfig)) { githubRes = await syncGithubAuto(shouldPush && Boolean(state.githubConfig.token)); }  if (endpointRes && endpointRes.ok) return endpointRes; if (githubRes && githubRes.ok) return githubRes; return endpointRes \vert{}\vert{} githubRes \vert{}\vert{} { ok: false, reason: 'no-active-cloud' }; }  async function handleSaveGithubConfig() { const nextCfg = readGithubConfigFromInputs(); state.githubConfig = nextCfg; storageSet(GITHUB_CFG_KEY, JSON.stringify(nextCfg)); const notice = $('githubConfigNotice');  if (!hasGithubConfigured(nextCfg)) { if (notice) { notice.className = 'notice warn'; notice.textContent = 'يرجى إدخال اسم الحساب (Owner) واسم المستودع (Repo) ومسار الملف.'; } return; }  const res = await syncGithubAuto(Boolean(nextCfg.token)); if (notice) { if (res.ok) { notice.className = 'notice ok'; notice.textContent = nextCfg.token ? 'تم تفعيل الربط التلقائي بـ GitHub ورفع/سحب البيانات بنجاح.' : 'تم حفظ إعدادات القراءة من GitHub؛ أضف Personal Access Token لتفعيل الرفع التلقائي.'; } else { notice.className = 'notice err'; notice.textContent = 'تعذر إتمام مزامنة GitHub (' + (res.reason \vert{}\vert{} 'تحقق من البيانات والصلاحيات') + ').'; } } }  async function saveOrdersAndSync() { persistOrdersLocal(); await syncAllActiveSources(true); }  async function handleSaveCloudConfig() { const nextCfg = readCloudConfigFromInputs(); const notice = $('cloudConfigNotice'); state.cloudConfig = nextCfg; storageSet(CLOUD_CFG_KEY, JSON.stringify(nextCfg));  if (nextCfg.provider === 'custom' && nextCfg.endpointUrl) { const res = await syncEndpointAuto(false); if (notice) { if (res.ok) { notice.className = 'notice ok'; notice.textContent = `تم حفظ الرابط والمزامنة بنجاح (عدد الطلبات: ${res.count}).`;
+            } else {
+              notice.className = 'notice warn';
+              notice.textContent = `تم حفظ الرابط، لكن تعذرت المزامنة الفورية (${res.reason \vert{}\vert{} 'تحقق من الرابط وصلاحية Anyone'}).`; } } return; }  if (notice) { notice.className = 'notice ok'; notice.textContent = 'تم حفظ إعدادات السحابة بنجاح.'; } }  async function handleAdminUnlock() { const entered = $('inputAdminPin') ? $('inputAdminPin').value.trim() : ''; const savedPin = String(storageGet(PIN_KEY) \vert{}\vert{} '1234').trim(); const notice = $('adminPinNotice');  if (!entered) { if (notice) { notice.className = 'notice warn'; notice.textContent = 'يرجى إدخال الرمز السري أولاً.'; } return; }  if (entered === savedPin) { state.adminUnlocked = true; if (notice) { notice.className = ''; notice.textContent = ''; } if ($('adminLockCard')) $('adminLockCard').classList.add('hidden'); if ($('adminDashboardCard')) $('adminDashboardCard').classList.remove('hidden'); populateCloudInputs(); populateGithubInputs(); renderAdminOrders(); await syncAllActiveSources(false); } else if (notice) { notice.className = 'notice err'; notice.textContent = 'الرمز السري غير صحيح.'; } }  function handleResetDefaultPin() { storageSet(PIN_KEY, '1234'); if ($('inputAdminPin')) $('inputAdminPin').value = '1234'; const notice = $('adminPinNotice'); if (notice) { notice.className = 'notice ok'; notice.textContent = 'تمت استعادة الرمز الافتراضي (1234). اضغط «دخول الإدارة» الآن.'; } }  function handleAdminLock() { state.adminUnlocked = false; if ($('inputAdminPin')) $('inputAdminPin').value = ''; if ($('adminDashboardCard')) $('adminDashboardCard').classList.add('hidden'); if ($('adminLockCard')) $('adminLockCard').classList.remove('hidden'); }  function handlePinUpdate() { const newPin = $('inputNewPin') ? $('inputNewPin').value.trim() : ''; const notice = $('pinUpdateNotice'); if (newPin.length < 4) { if (notice) { notice.className = 'notice err'; notice.textContent = 'يجب أن يتكون الرمز السري من 4 خانات أو أكثر.'; } return; } storageSet(PIN_KEY, newPin); if ($('inputNewPin')) $('inputNewPin').value = ''; if (notice) { notice.className = 'notice ok'; notice.textContent = 'تم تحديث رمز الدخول بنجاح.'; } }  async function handleStageChange(orderId, nextStage) { loadInitialState(); if (!STAGES.includes(nextStage)) return; const target = state.orders.find((item) => item.id === orderId); if (!target) return; target.stage = nextStage; if (!Array.isArray(target.comments)) target.comments = []; target.comments.push({ author: 'تحديث الحالة', text: `تم تحديث حالة الطلب إلى: ${nextStage}`,
+          at: nowLabel()
+        });
+        target.updatedAt = Date.now();
+        await saveOrdersAndSync();
+        renderAdminOrders();
+      }
+
+      function openMediaInput(orderId, mediaType) {
+        const inputId = mediaType === 'video' ? `fileVideo-${orderId}` : `fileImage-${orderId}`;
+        const picker = $(inputId);
+        if (picker) picker.click();
+      }
+
+      function readFileAsDataUrl(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      async function handleMediaUpload(orderId, files) {
+        if (!files || !files.length) return;
+        loadInitialState();
+        const target = state.orders.find((item) => item.id === orderId);
+        if (!target) return;
+        if (!Array.isArray(target.media)) target.media = [];
+
+        for (const file of Array.from(files)) {
+          const isVideo = file.type.startsWith('video/');
+          const dataUrl = await readFileAsDataUrl(file);
+          target.media.push({
+            id: 'MED-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+            type: isVideo ? 'video' : 'image',
+            name: file.name,
+            url: dataUrl,
+            addedAt: nowLabel()
+          });
+        }
+
+        target.updatedAt = Date.now();
+        await saveOrdersAndSync();
+        renderAdminOrders();
+      }
+
+      async function handleDeleteMedia(orderId, mediaId) {
+        loadInitialState();
+        const target = state.orders.find((item) => item.id === orderId);
+        if (!target || !Array.isArray(target.media)) return;
+        target.media = target.media.filter((m) => m.id !== mediaId);
+        target.updatedAt = Date.now();
+        await saveOrdersAndSync();
+        renderAdminOrders();
+      }
+
+      async function handleCommentSubmit(orderId) {
+        loadInitialState();
+        const input = $('inputAdminComment-' + orderId);
+        if (!input) return;
+        const text = input.value.trim();
+        if (!text) return;
+
+        const target = state.orders.find((item) => item.id === orderId);
+        if (!target) return;
+        if (!Array.isArray(target.comments)) target.comments = [];
+
+        target.comments.push({
+          author: 'إدارة',
+          text,
+          at: nowLabel()
+        });
+        target.updatedAt = Date.now();
+        input.value = '';
+        await saveOrdersAndSync();
+        renderAdminOrders();
+      }
+
+      async function handleDeleteOrder(orderId) {
+        loadInitialState();
+        state.orders = state.orders.filter((item) => item.id !== orderId);
+        await saveOrdersAndSync();
+        renderAdminOrders();
+      }
+
+      function buildExtrasSummary(order) {
+        const extras = [];
+        if (order.hasScent) extras.push('تعطير فاخر (مجاني)');
+        if (order.hasSanitize) extras.push('تعقيم طبي');
+        if (order.hasStainRemoval) extras.push('إزالة البقع');
+        if (order.hasDelivery) extras.push('توصيل (2.00 د.أ)');
+        return extras.length ? extras.join(' • ') : 'بدون خدمات إضافية';
+      }
+
+      function buildStageButtonsHtml(order) {
+        const defs = [
+          { label: 'تم الاستلام', cls: '' },
+          { label: 'قيد الغسيل', cls: 'btn-info' },
+          { label: 'جاهز للتسليم', cls: 'btn-ok' },
+          { label: 'تم التسليم', cls: '' }
+        ];
+        return defs.map((d) => {
+          const activeClass = order.stage === d.label ? 'is-active' : '';
+          return `<button type="button" class="stage-btn ${d.cls} ${activeClass}" data-action="set-stage" data-stage="${d.label}" data-order-id="${order.id}">${d.label}</button>`;
+        }).join('');
+      }
+
+      function buildMediaHtml(order) {
+        const mediaList = order.media;
+        if (!Array.isArray(mediaList) || !mediaList.length) {
+          return '<p class="muted">لا توجد صور أو فيديوهات محفوظة على هذا الطلب بعد.</p>';
+        }
+        const itemsHtml = mediaList.map((item) => {
+          const mediaTag = item.type === 'video'
+            ? `<video src="${item.url}" controls playsinline></video>`
+            : `<img src="${item.url}" alt="${escapeHtml(item.name || 'صورة')}" />`;
+          return `
+            <div class="media-tile">
+              ${mediaTag}
+              <div style="margin-top:4px; font-weight:700;">${item.type === 'video' ? 'فيديو محفوظ' : 'صورة محفوظة'}</div>
+              <div class="muted">${escapeHtml(item.addedAt || '')}</div>
+              <div style="margin-top:6px;">
+                <button type="button" class="btn-danger" style="padding:4px 8px; font-size:12px;" data-action="delete-media" data-order-id="${order.id}" data-media-id="${escapeHtml(item.id)}">حذف الوسيط</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+        return `<div class="media-grid">${itemsHtml}</div>`;
+      }
+
+      function buildCommentsHtml(commentsList) {
+        if (!Array.isArray(commentsList) || !commentsList.length) {
+          return '<p class="muted">لا توجد تحديثات أو رسائل بعد.</p>';
+        }
+        return commentsList.map((entry) => `
+          <div class="thread-msg">
+            <strong>${escapeHtml(entry.author)}:</strong>${escapeHtml(entry.text)}
+            <span class="muted"> (${escapeHtml(entry.at)})</span>
+          </div>
+        `).join('');
+      }
+
+      function renderAdminOrders() {
+        loadInitialState();
+        const container = $('adminOrdersContainer');
+        if (!container) return;
+        if (!state.orders.length) {
+          container.innerHTML = '<p class="muted">لا توجد طلبات مسجلة حالياً.</p>';
+          return;
+        }
+
+        container.innerHTML = state.orders.map((order) => `
+          <article id="admin-order-${escapeHtml(order.id)}" class="order-card">
+            <div class="order-top">
+              <div>
+                <strong>طلب #${escapeHtml(order.id)}</strong> — ${escapeHtml(order.customerName)} (${escapeHtml(order.phone)})
+                <span class="stage-pill">${escapeHtml(order.stage)}</span>
+              </div>
+              <button type="button" class="btn-danger" data-action="delete-order" data-order-id="${order.id}">حذف الطلب</button>
+            </div>
+            <div class="muted">
+              ${escapeHtml(order.blanketType)} • العدد: ${order.qty}
+              • المجموع: <strong>${Number(order.total).toFixed(2)} د.أ</strong>
+            </div>
+            <div class="muted" style="margin-top:4px;">الخدمات: ${escapeHtml(buildExtrasSummary(order))}</div>${order.deliveryAddress ? `<div style="margin-top:4px;">عنوان التوصيل: ${escapeHtml(order.deliveryAddress)}</div>` : ''}
+            ${order.notes ? `<div style="margin-top:4px;">ملاحظات الزبون: ${escapeHtml(order.notes)}</div>` : ''}
+
+            <div style="margin-top:10px;">
+              <label>تحديث حالة الطلب:</label>
+              <div class="action-bar" style="margin-top:4px;">
+                ${buildStageButtonsHtml(order)}
+              </div>
+            </div>
+
+            <div class="action-bar">
+              <button type="button" class="btn-primary" data-action="pick-video" data-order-id="${order.id}">إضافة فيديو</button>
+              <button type="button" class="btn-primary" data-action="pick-image" data-order-id="${order.id}">إضافة صورة</button>
+              <input id="fileVideo-${order.id}" data-action="upload-media" data-order-id="${order.id}" type="file" accept="video/*" capture="environment" multiple class="hidden" />
+              <input id="fileImage-${order.id}" data-action="upload-media" data-order-id="${order.id}" type="file" accept="image/*" capture="environment" multiple class="hidden" />
+            </div>
+
+            <div style="margin-top:10px;">
+              <strong>الأرشيف المرئي المحفوظ على الطلب:</strong>
+              ${buildMediaHtml(order)}
+            </div>
+
+            <div class="thread-box">
+              <strong>التحديثات والردود المحفوظة وتقييم الزبون ${order.rating ? '(' + order.rating + ' / 5 نجوم)' : '(لم يُقيّم بعد)'}:</strong>
+              <div style="margin-top:6px;">${buildCommentsHtml(order.comments)}</div>
+              <div class="action-bar">
+                <input id="inputAdminComment-${order.id}" type="text" placeholder="اكتب تحديث أو رد الإدارة للزبون وحفظه على الطلب..." style="flex:1; min-width:180px;" />
+                <button type="button" class="btn-primary" data-action="comment-admin" data-order-id="${order.id}">حفظ وإرسال التحديث</button>
+              </div>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      function initAdminPortal() {
+        if ($('btnUnlockAdmin')) $('btnUnlockAdmin').addEventListener('click', handleAdminUnlock);
+        if ($('btnResetDefaultPin')) $('btnResetDefaultPin').addEventListener('click', handleResetDefaultPin);
+        if ($('inputAdminPin')) {
+          $('inputAdminPin').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') handleAdminUnlock();
+          });
+        }
+        if ($('btnLockAdmin')) $('btnLockAdmin').addEventListener('click', handleAdminLock);
+        if ($('btnChangePin')) $('btnChangePin').addEventListener('click', handlePinUpdate);
+        if ($('selectCloudProvider')) $('selectCloudProvider').addEventListener('change', toggleProviderFields);
+        if ($('btnSaveCloudConfig')) $('btnSaveCloudConfig').addEventListener('click', handleSaveCloudConfig);
+        if ($('btnToggleCloudHelp')) {
+          $('btnToggleCloudHelp').addEventListener('click', () => {
+            if ($('cloudHelpBox')) $('cloudHelpBox').classList.toggle('hidden');
+          });
+        }
+        if ($('btnSyncNowAdmin')) {
+          $('btnSyncNowAdmin').addEventListener('click', async () => {
+            const res = await syncAllActiveSources(true);
+            const notice = $('cloudConfigNotice');
+            if (notice) {
+              notice.className = res.ok ? 'notice ok' : 'notice err';
+              notice.textContent = res.ok
+                ? `تمت المزامنة بنجاح (عدد الطلبات: ${res.count ?? state.orders.length}).` : `تعذرت المزامنة (${res.reason || 'تحقق من الاتصال والرابط'}).`;
+            }
+          });
+        }
+        if ($('btnSaveGithubConfig')) {
+          $('btnSaveGithubConfig').addEventListener('click', handleSaveGithubConfig);
+        }
+        if ($('btnSyncGithubNow')) {
+          $('btnSyncGithubNow').addEventListener('click', async () => {
+            const res = await syncGithubAuto(Boolean(state.githubConfig.token));
+            const notice = $('githubConfigNotice');
+            if (notice) {
+              notice.className = res.ok ? 'notice ok' : 'notice err';
+              notice.textContent = res.ok
+                ? 'تمت مزامنة GitHub الآن بنجاح.'
+                : 'تعذرت المزامنة (' + (res.reason || 'تحقق من الإعدادات') + ').';
+            }
+          });
+        }
+        if ($('btnToggleGithubWorkflow')) {
+          $('btnToggleGithubWorkflow').addEventListener('click', () => {
+            if ($('githubWorkflowBox')) $('githubWorkflowBox').classList.toggle('hidden');
+          });
+        }
+
+        document.addEventListener('click', async (event) => {
+          const targetNode = event.target && event.target.nodeType === 1 ? event.target : (event.target && event.target.parentElement);
+          const el = targetNode && typeof targetNode.closest === 'function' ? targetNode.closest('[data-action]') : null;
+          if (!el) return;
+          const action = el.dataset.action;
+          const orderId = el.dataset.orderId;
+
+          if (action === 'set-stage') {
+            await handleStageChange(orderId, el.dataset.stage);
+          } else if (action === 'pick-video') {
+            openMediaInput(orderId, 'video');
+          } else if (action === 'pick-image') {
+            openMediaInput(orderId, 'image');
+          } else if (action === 'delete-media') {
+            await handleDeleteMedia(orderId, el.dataset.mediaId);
+          } else if (action === 'delete-order') {
+            await handleDeleteOrder(orderId);
+          } else if (action === 'comment-admin') {
+            await handleCommentSubmit(orderId);
+          }
+        });
+
+        document.addEventListener('change', async (event) => {
+          const target = event.target;
+          if (!target || !target.dataset) return;
+          if (target.dataset.action === 'upload-media') {
+            await handleMediaUpload(target.dataset.orderId, target.files);
+          }
+        });
+
+        loadInitialState();
+        populateCloudInputs();
+        populateGithubInputs();
+
+        syncAllActiveSources(false);
+
+        setInterval(() => {
+          syncAllActiveSources(false);
+        }, POLL_INTERVAL_MS);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initAdminPortal);
+      } else {
+        initAdminPortal();
+      }
+    })();
+  </script>
+</body>
+</html>

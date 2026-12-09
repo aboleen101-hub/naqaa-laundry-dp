@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نقاء لغسيل الحرامات — بوابة الزبون</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #0f766e;
+      --primary-hover: #115e59;
+      --primary-soft: #f0fdfa;
+      --primary-border: #99f6e4;
+      --info-bg: #e0f2fe;
+      --info-ink: #0369a1;
+      --ok-bg: #dcfce7;
+      --ok-ink: #15803d;
+      --err-bg: #fee2e2;
+      --err-ink: #b91c1c;
+      --warn-bg: #fef3c7;
+      --warn-ink: #92400e;
+      --star-on: #f59e0b;
+      --star-off: #cbd5e1;
+      --radius: 14px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .container { max-width: 980px; margin: 0 auto; padding: 14px; }
+
+    .app-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .brand-title { margin: 0; font-size: 21px; font-weight: 800; color: var(--ink); }
+    .brand-sub { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+
+    button, input, select, textarea { font-family: inherit; font-size: 14px; }
+
+    button {
+      cursor: pointer;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink);
+      padding: 9px 14px;
+      font-weight: 700;
+      transition: background-color 0.15s ease, transform 0.08s ease;
+    }
+
+    button:active { transform: scale(0.98); }
+    button:hover { background: #e2e8f0; }
+
+    button.btn-primary { background: var(--primary); border-color: var(--primary); color: #ffffff; }
+    button.btn-primary:hover { background: var(--primary-hover); }
+
+    button.btn-info { background: var(--info-bg); border-color: #bae6fd; color: var(--info-ink); }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .card h2, .card h3 { margin: 0 0 12px; font-size: 16px; font-weight: 800; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="number"],
+    input[type="password"],
+    input[type="url"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      background: #ffffff;
+      color: var(--ink);
+    }
+
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); }
+    textarea { min-height: 70px; resize: vertical; }
+
+    .stepper { display: inline-flex; align-items: center; gap: 8px; }
+
+    .stepper-btn {
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      font-size: 20px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stepper-input { width: 78px !important; text-align: center; font-weight: 800; }
+
+    .option-list { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+
+    .option-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-alt);
+    }
+
+    .option-check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .option-check input { width: 18px; height: 18px; cursor: pointer; }
+
+    .option-price {
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .summary-box {
+      margin: 14px 0;
+      padding: 13px 15px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .summary-total { font-size: 21px; font-weight: 800; color: var(--primary); }
+
+    .order-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      background: #fcfcfd;
+      margin-bottom: 12px;
+    }
+
+    .order-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .stage-pill {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      background: var(--info-bg);
+      color: var(--info-ink);
+    }
+
+    .sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .sync-badge.cloud-ok { background: var(--ok-bg); color: var(--ok-ink); }
+    .sync-badge.cloud-local { background: var(--warn-bg); color: var(--warn-ink); }
+    .sync-badge.cloud-err { background: var(--err-bg); color: var(--err-ink); }
+
+    .action-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+
+    .stars-bar { display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; }
+
+    .star-btn {
+      background: transparent;
+      border: none;
+      padding: 2px 4px;
+      font-size: 26px;
+      line-height: 1;
+      color: var(--star-off);
+      cursor: pointer;
+      transition: transform 0.12s ease, color 0.12s ease;
+    }
+
+    .star-btn:hover { background: transparent; transform: scale(1.12); }
+    .star-btn.filled { color: var(--star-on); }
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .media-tile {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px;
+      background: #ffffff;
+      font-size: 12px;
+    }
+
+    .media-tile img, .media-tile video {
+      width: 100%;
+      height: 115px;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+      background: #000000;
+    }
+
+    .thread-box { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border); }
+
+    .thread-msg {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    .muted { color: var(--muted); font-size: 13px; }
+
+    .notice {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .notice.ok { background: var(--ok-bg); color: var(--ok-ink); }
+    .notice.err { background: var(--err-bg); color: var(--err-ink); }
+    .notice.warn { background: var(--warn-bg); color: var(--warn-ink); }
+
+    .portal-banner {
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      color: #0f766e;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="app-header">
+      <div>
+        <h1 class="brand-title">نقاء لغسيل الحرامات — بوابة الزبون</h1>
+        <p class="brand-sub">إرسال طلب غسيل ومتابعة حالة الطلب والصور والفيديو والتقييم والتواصل مع الإدارة</p>
+      </div>
+      <div id="customerSyncBadge" class="sync-badge cloud-local">بانتظار المزامنة السحابية</div>
+    </header>
+
+    <div class="portal-banner">
+      <span>بوابة الزبون: يمكنك إرسال طلب جديد ومتابعة حالة طلبك والاطلاع على تحديثات وصور وفيديو الإدارة.</span>
+      <span id="customerLastSyncText" class="muted">آخر مزامنة: لم تتم بعد</span>
+    </div>
+
+    <section class="card">
+      <h2>إرسال طلب غسيل جديد</h2>
+      <form id="orderForm">
+        <div class="form-grid">
+          <div>
+            <label for="customerName">اسم الزبون</label>
+            <input id="customerName" type="text" placeholder="مثال: أحمد" required />
+          </div>
+          <div>
+            <label for="customerPhone">رقم الهاتف</label>
+            <input id="customerPhone" type="tel" placeholder="07xxxxxxxxx" required />
+          </div>
+          <div>
+            <label for="blanketType">نوع الحرام</label>
+            <select id="blanketType"></select>
+          </div>
+          <div>
+            <label for="qtyInput">عدد القطع</label>
+            <div class="stepper">
+              <button id="btnQtyMinus" type="button" class="stepper-btn" aria-label="إنقاص العدد">-</button>
+              <input id="qtyInput" class="stepper-input" type="number" min="1" max="100" value="1" />
+              <button id="btnQtyPlus" type="button" class="stepper-btn" aria-label="زيادة العدد">+</button>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="margin-top:14px; margin-bottom:6px;">الخدمات الإضافية والتوصيل</h3>
+        <div id="extrasContainer" class="option-list"></div>
+
+        <div style="margin-top:12px;">
+          <label for="orderNotes">ملاحظات الطلب</label>
+          <textarea id="orderNotes" placeholder="أي ملاحظات إضافية..."></textarea>
+        </div>
+
+        <div class="summary-box">
+          <div>
+            <div style="font-weight:800;">المجموع التقديري للطلب</div>
+            <div id="summaryBreakdown" class="muted"></div>
+          </div>
+          <div id="summaryTotal" class="summary-total">0.00 د.أ</div>
+        </div>
+
+        <div class="action-bar">
+          <button id="btnSubmitOrder" type="submit" class="btn-primary">إرسال الطلب الآن</button>
+          <button id="btnRefreshOrders" type="button" class="btn-info">تحديث الطلبات من السحابة</button>
+        </div>
+        <div id="orderSubmitNotice"></div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h3>متابعة الطلبات والصور والفيديو والتقييم</h3>
+      <div class="form-grid" style="margin-bottom:12px;">
+        <div>
+          <label for="searchOrderInput">بحث برقم الطلب أو الاسم أو رقم الهاتف</label>
+          <input id="searchOrderInput" type="text" placeholder="اكتب رقم الطلب أو الاسم..." />
+        </div>
+      </div>
+      <div id="customerOrdersContainer"></div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const BLANKET_TYPES = [
+        { id: 'single-normal', label: 'حرام عادي (طبقة واحدة)', price: 2.00 }
+      ];
+
+      // mode: 'free' | 'per_item' | 'flat'
+      const EXTRA_SERVICES = [
+        {
+          id: 'scent',
+          key: 'hasScent',
+          label: 'تعطير فاخر',
+          mode: 'free',
+          price: 0,
+          checked: false,
+          staticPriceText: 'مجاني (0.00 د.أ)',
+          summaryText: 'تعطير فاخر — مجاني (0.00 د.أ)'
+        },
+        {
+          id: 'sanitize',
+          key: 'hasSanitize',
+          label: 'تعقيم طبي مضاد للحساسية (0.50 د.أ لكل قطعة)',
+          mode: 'per_item',
+          price: 0.50,
+          checked: false,
+          summaryText: 'تعقيم طبي مضاد للحساسية (0.50 د.أ لكل قطعة)'
+        },
+        {
+          id: 'stain',
+          key: 'hasStainRemoval',
+          label: 'إزالة البقع (0.50 د.أ لكل قطعة)',
+          mode: 'per_item',
+          price: 0.50,
+          checked: false,
+          summaryText: 'إزالة البقع (0.50 د.أ لكل قطعة)'
+        },
+        {
+          id: 'delivery',
+          key: 'hasDelivery',
+          label: 'خدمة التوصيل (2.00 د.أ لكل طلب)',
+          mode: 'flat',
+          price: 2.00,
+          checked: false,
+          summaryText: 'خدمة التوصيل (2.00 د.أ لكل طلب)'
+        }
+      ];
+
+      const ORDERS_KEY = 'naqaa_laundry_orders_cloud_v21';
+      const CLOUD_CFG_KEY = 'naqaa_laundry_cloud_cfg_v21';
+      const DEFAULT_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx5hf9iPw67ngWnWN3OGCXumnyXSONfkSwVadDLy3i5LzZYBL7Sy64hAExUH90XwNT2/exec';
+      const DEFAULT_ROOM_ID = 'naqaa-main';
+      const POLL_INTERVAL_MS = 12000;
+
+      const memoryStore = new Map();
+
+      function storageGet(key) {
+        try {
+          const val = window.localStorage.getItem(key);
+          if (val !== null) return val;
+        } catch (_) {}
+        return memoryStore.has(key) ? memoryStore.get(key) : null;
+      }
+
+      function storageSet(key, val) {
+        memoryStore.set(key, String(val));
+        try {
+          window.localStorage.setItem(key, String(val));
+        } catch (_) {}
+      }
+
+      function getCloudConfig() {
+        try {
+          const raw = JSON.parse(storageGet(CLOUD_CFG_KEY) || '{}');
+          const hasSaved = raw && typeof raw === 'object' && Object.keys(raw).length > 0;
+          return {
+            endpointUrl: hasSaved ? String(raw.endpointUrl || '').trim() : DEFAULT_APPS_SCRIPT_URL,
+            roomId: String((raw && raw.roomId) || DEFAULT_ROOM_ID).trim() || DEFAULT_ROOM_ID,
+            apiKey: String((raw && raw.apiKey) || '').trim()
+          };
+        } catch (_) {
+          return {
+            endpointUrl: DEFAULT_APPS_SCRIPT_URL,
+            roomId: DEFAULT_ROOM_ID,
+            apiKey: ''
+          };
+        }
+      }
+
+      function buildEndpointUrl(cfg) {
+        const base = String(cfg.endpointUrl || DEFAULT_APPS_SCRIPT_URL).trim();
+        const sep = base.includes('?') ? '&' : '?';
+        const params = [`room=${encodeURIComponent(cfg.roomId || DEFAULT_ROOM_ID)}`];
+        if (cfg.apiKey) params.push(`key=${encodeURIComponent(cfg.apiKey)}`);
+        return `${base}${sep}${params.join('&')}`;
+      }
+
+      function mergeOrderLists(localList, remoteList) {
+        const byId = new Map();
+        const addOrMerge = (item) => {
+          if (!item || !item.id) return;
+          const prev = byId.get(item.id);
+          if (!prev) {
+            byId.set(item.id, item);
+            return;
+          }
+          const prevTs = Number(prev.updatedAt) || 0;
+          const nextTs = Number(item.updatedAt) || 0;
+          const winner = nextTs >= prevTs ? item : prev;
+          const loser = nextTs >= prevTs ? prev : item;
+
+          const mergedComments = [];
+          const seenMsg = new Set();
+          for (const c of [...(loser.comments || []), ...(winner.comments || [])]) {
+            const key = `${c.author || ''}|${c.text || ''}|${c.at || ''}`;
+            if (!seenMsg.has(key)) {
+              seenMsg.add(key);
+              mergedComments.push(c);
+            }
+          }
+
+          const mergedMedia = [];
+          const seenMedia = new Set();
+          for (const m of [...(loser.media || []), ...(winner.media || [])]) {
+            const mKey = m.id || `${m.type}|${m.name}|${m.addedAt}`;
+            if (!seenMedia.has(mKey)) {
+              seenMedia.add(mKey);
+              mergedMedia.push(m);
+            }
+          }
+
+          byId.set(item.id, {
+            ...loser,
+            ...winner,
+            comments: mergedComments,
+            media: mergedMedia,
+            rating: winner.rating !== null && winner.rating !== undefined ? winner.rating : loser.rating,
+            updatedAt: Math.max(prevTs, nextTs)
+          });
+        };
+
+        (Array.isArray(localList) ? localList : []).forEach(addOrMerge);
+        (Array.isArray(remoteList) ? remoteList : []).forEach(addOrMerge);
+
+        return Array.from(byId.values()).sort((a, b) => (Number(b.updatedAt) || 0) - (Number(a.updatedAt) || 0));
+      }
+
+      const state = {
+        orders: [],
+        lastSyncLabel: ''
+      };
+
+      function $(id) { return document.getElementById(id); }
+
+      function escapeHtml(value) {
+        return String(value ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function nowLabel() { return new Date().toLocaleString('ar-JO'); }
+
+      function setSyncBadge(status, message) {
+        if (message) state.lastSyncLabel = message;
+        const badge = $('customerSyncBadge');
+        const lastText = $('customerLastSyncText');
+        if (badge) {
+          badge.classList.remove('cloud-ok', 'cloud-local', 'cloud-err');
+          if (status === 'ok') {
+            badge.classList.add('cloud-ok');
+            badge.textContent = 'متصل بالسحابة';
+          } else if (status === 'err') {
+            badge.classList.add('cloud-err');
+            badge.textContent = 'تعذر الاتصال بالسحابة (محلي)';
+          } else {
+            badge.classList.add('cloud-local');
+            badge.textContent = 'بانتظار المزامنة السحابية';
+          }
+        }
+        if (lastText) {
+          lastText.textContent = state.lastSyncLabel ? `آخر مزامنة: ${state.lastSyncLabel}` : 'آخر مزامنة: لم تتم بعد';
+        }
+      }
+
+      function persistOrders() {
+        storageSet(ORDERS_KEY, JSON.stringify(state.orders));
+      }
+
+      function loadOrdersLocal() {
+        try {
+          const parsed = JSON.parse(storageGet(ORDERS_KEY) || '[]');
+          state.orders = Array.isArray(parsed) ? parsed : [];
+        } catch (_) {
+          state.orders = [];
+        }
+      }
+
+      async function pullFromCloud() {
+        const cfg = getCloudConfig();
+        if (!cfg.endpointUrl) return { ok: false, reason: 'no-url' };
+        try {
+          const res = await fetch(buildEndpointUrl(cfg), { method: 'GET', cache: 'no-store' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const text = await res.text();
+          const data = JSON.parse(text);
+          const remoteOrders = Array.isArray(data)
+            ? data
+            : (Array.isArray(data && data.orders) ? data.orders : []);
+          state.orders = mergeOrderLists(state.orders, remoteOrders);
+          persistOrders();
+          setSyncBadge('ok', nowLabel());
+          renderCustomerOrders();
+          return { ok: true, count: state.orders.length };
+        } catch (err) {
+          setSyncBadge('err', nowLabel());
+          return { ok: false, reason: err && err.message ? err.message : 'fetch-error' };
+        }
+      }
+
+      async function pushToCloud() {
+        const cfg = getCloudConfig();
+        if (!cfg.endpointUrl) return { ok: false, reason: 'no-url' };
+        try {
+          const payload = {
+            roomId: cfg.roomId || DEFAULT_ROOM_ID,
+            updatedAt: new Date().toISOString(),
+            orders: state.orders
+          };
+          const res = await fetch(buildEndpointUrl(cfg), {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          setSyncBadge('ok', nowLabel());
+          return { ok: true };
+        } catch (err) {
+          setSyncBadge('err', nowLabel());
+          return { ok: false, reason: err && err.message ? err.message : 'post-error' };
+        }
+      }
+
+      function renderCatalogControls() {
+        const selectEl = $('blanketType');
+        if (selectEl) {
+          selectEl.innerHTML = BLANKET_TYPES.map((b) =>
+            `<option value="${escapeHtml(b.label)} — ${Number(b.price).toFixed(2)} د.أ" data-label="${escapeHtml(b.label)}" data-price="${Number(b.price).toFixed(2)}">${escapeHtml(b.label)} — ${Number(b.price).toFixed(2)} د.أ</option>`
+          ).join('');
+        }
+
+        const extrasEl = $('extrasContainer');
+        if (extrasEl) {
+          extrasEl.innerHTML = EXTRA_SERVICES.map((srv) => {
+            const initialPrice = srv.staticPriceText ? srv.staticPriceText : '0.00 د.أ';
+            return `
+              <div class="option-row">
+                <label class="option-check">
+                  <input id="extra-${escapeHtml(srv.id)}" type="checkbox" data-extra-id="${escapeHtml(srv.id)}" ${srv.checked ? 'checked' : ''} />
+                  <span>${escapeHtml(srv.label)}</span>
+                </label>
+                <span id="extraPrice-${escapeHtml(srv.id)}" class="option-price">${escapeHtml(initialPrice)}</span>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+
+      function resetCatalogDefaults() {
+        if ($('qtyInput')) $('qtyInput').value = '1';
+        EXTRA_SERVICES.forEach((srv) => {
+          const el = $('extra-' + srv.id);
+          if (el) el.checked = Boolean(srv.checked);
+        });
+      }
+
+      function getCurrentQty() {
+        const qtyEl = $('qtyInput');
+        const rawQty = qtyEl ? parseInt(qtyEl.value, 10) : 1;
+        return Number.isFinite(rawQty) && rawQty > 0 ? Math.min(rawQty, 100) : 1;
+      }
+
+      function updateExtraRowPrices(qty) {
+        EXTRA_SERVICES.forEach((srv) => {
+          const priceEl = $('extraPrice-' + srv.id);
+          const checkEl = $('extra-' + srv.id);
+          if (!priceEl) return;
+          if (srv.staticPriceText) {
+            priceEl.textContent = srv.staticPriceText;
+            return;
+          }
+          const checked = Boolean(checkEl && checkEl.checked);
+          let val = 0;
+          if (checked) {
+            if (srv.mode === 'per_item') val = Number(srv.price || 0) * qty;
+            if (srv.mode === 'flat') val = Number(srv.price || 0);
+          }
+          priceEl.textContent = `${val.toFixed(2)} د.أ`;
+        });
+      }
+
+      function getSelectedExtrasState(qty) {
+        const selected = {};
+        let perItemExtras = 0;
+        let flatExtras = 0;
+
+        EXTRA_SERVICES.forEach((srv) => {
+          const el = $('extra-' + srv.id);
+          const isChecked = Boolean(el && el.checked);
+          if (srv.key) selected[srv.key] = isChecked;
+          if (isChecked) {
+            if (srv.mode === 'per_item') perItemExtras += Number(srv.price || 0);
+            if (srv.mode === 'flat') flatExtras += Number(srv.price || 0);
+          }
+        });
+
+        updateExtraRowPrices(qty);
+        return { selected, perItemExtras, flatExtras };
+      }
+
+      function calculateSummary() {
+        const selectEl = $('blanketType');
+        const selectedOpt = selectEl && selectEl.options[selectEl.selectedIndex];
+        const unitPrice = selectedOpt ? Number(selectedOpt.dataset.price || 0) : 0;
+        const qty = getCurrentQty();
+
+        const { selected, perItemExtras, flatExtras } = getSelectedExtrasState(qty);
+        const total = (unitPrice + perItemExtras) * qty + flatExtras;
+
+        const parts = [`${qty} × ${(unitPrice + perItemExtras).toFixed(2)} د.أ`];
+        if (flatExtras > 0) parts.push(`توصيل ${flatExtras.toFixed(2)} د.أ`);
+
+        if ($('summaryBreakdown')) $('summaryBreakdown').textContent = parts.join(' + ');
+        if ($('summaryTotal')) $('summaryTotal').textContent = `${total.toFixed(2)} د.أ`;
+
+        return { unitPrice, qty, perItemExtras, flatExtras, total, selected };
+      }
+
+      function buildExtrasSummary(order) {
+        const extras = [];
+        EXTRA_SERVICES.forEach((srv) => {
+          if (srv.key && order[srv.key]) {
+            extras.push(srv.summaryText || srv.label);
+          }
+        });
+        return extras.length ? extras.join(' • ') : 'بدون خدمات إضافية';
+      }
+
+      function buildStarsHtml(order) {
+        const currentRating = Number(order.rating) || 0;
+        let html = '<div class="stars-bar" role="group" aria-label="تقييم الطلب">';
+        for (let star = 1; star <= 5; star += 1) {
+          const filled = star <= currentRating ? 'filled' : '';
+          html += `<button type="button" class="star-btn ${filled}" data-action="rate-order" data-order-id="${escapeHtml(order.id)}" data-rating="${star}" aria-label="${star} نجوم">★</button>`;
+        }
+        html += '</div>';
+        return html;
+      }
+
+      function buildMediaHtml(order) {
+        const mediaList = order.media;
+        if (!Array.isArray(mediaList) || !mediaList.length) {
+          return '<p class="muted">لا توجد صور أو فيديوهات مرفقة من الإدارة بعد.</p>';
+        }
+        const itemsHtml = mediaList.map((item) => {
+          const mediaTag = item.type === 'video'
+            ? `<video src="${item.url}" controls playsinline></video>`
+            : `<img src="${item.url}" alt="${escapeHtml(item.name || 'صورة')}" />`;
+          return `
+            <div class="media-tile">
+              ${mediaTag}
+              <div style="margin-top:4px; font-weight:700;">${item.type === 'video' ? 'فيديو من الإدارة' : 'صورة من الإدارة'}</div>
+              <div class="muted">${escapeHtml(item.addedAt || '')}</div>
+            </div>
+          `;
+        }).join('');
+        return `<div class="media-grid">${itemsHtml}</div>`;
+      }
+
+      function buildCommentsHtml(commentsList) {
+        if (!Array.isArray(commentsList) || !commentsList.length) {
+          return '<p class="muted">لا توجد تحديثات أو رسائل بعد.</p>';
+        }
+        return commentsList.map((entry) => `
+          <div class="thread-msg">
+            <strong>${escapeHtml(entry.author)}:</strong> ${escapeHtml(entry.text)}
+            <span class="muted"> (${escapeHtml(entry.at)})</span>
+          </div>
+        `).join('');
+      }
+
+      function renderCustomerOrders() {
+        const container = $('customerOrdersContainer');
+        if (!container) return;
+
+        const query = ($('searchOrderInput') ? $('searchOrderInput').value : '').trim().toLowerCase();
+        const filtered = state.orders.filter((order) => {
+          if (!query) return true;
+          const hay = `${order.id || ''} ${order.customerName || ''} ${order.phone || ''}`.toLowerCase();
+          return hay.includes(query);
+        });
+
+        if (!filtered.length) {
+          container.innerHTML = '<p class="muted">لا توجد طلبات مطابقة حالياً.</p>';
+          return;
+        }
+
+        container.innerHTML = filtered.map((order) => `
+          <article class="order-card">
+            <div class="order-top">
+              <div>
+                <strong>طلب #${escapeHtml(order.id)}</strong> — ${escapeHtml(order.customerName)} (${escapeHtml(order.phone)})
+              </div>
+              <span class="stage-pill">${escapeHtml(order.stage || 'تم الاستلام')}</span>
+            </div>
+            <div class="muted">
+              ${escapeHtml(order.blanketType)} • عدد القطع: ${order.qty}
+              • المجموع: <strong>${Number(order.total).toFixed(2)} د.أ</strong>
+            </div>
+            <div class="muted" style="margin-top:4px;">الخدمات: ${escapeHtml(buildExtrasSummary(order))}</div>
+            ${order.deliveryAddress ? `<div style="margin-top:4px;">عنوان التوصيل: ${escapeHtml(order.deliveryAddress)}</div>` : ''}
+            ${order.notes ? `<div style="margin-top:4px;">ملاحظات الطلب: ${escapeHtml(order.notes)}</div>` : ''}
+
+            <div style="margin-top:10px;">
+              <strong>الصور والفيديو المضافة من الإدارة:</strong>
+              ${buildMediaHtml(order)}
+            </div>
+
+            <div class="thread-box">
+              <strong>تقييم الخدمة ${order.rating ? '(' + order.rating + ' / 5 نجوم)' : '(اختر نجماً للتقييم)'}:</strong>
+              ${buildStarsHtml(order)}
+
+              <div style="margin-top:10px;">
+                <strong>التحديثات والرسائل:</strong>
+                <div style="margin-top:6px;">${buildCommentsHtml(order.comments)}</div>
+                <div class="action-bar">
+                  <input id="inputCustomerComment-${escapeHtml(order.id)}" type="text" placeholder="اكتب ملاحظة أو استفساراً للإدارة..." style="flex:1; min-width:180px;" />
+                  <button type="button" class="btn-primary" data-action="comment-customer" data-order-id="${escapeHtml(order.id)}">إرسال رسالة</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      async function handleOrderSubmit(event) {
+        event.preventDefault();
+        const nameEl = $('customerName');
+        const phoneEl = $('customerPhone');
+        const selectEl = $('blanketType');
+        const notesEl = $('orderNotes');
+        const notice = $('orderSubmitNotice');
+
+        const customerName = nameEl ? nameEl.value.trim() : '';
+        const phone = phoneEl ? phoneEl.value.trim() : '';
+        if (!customerName || !phone) {
+          if (notice) {
+            notice.className = 'notice err';
+            notice.textContent = 'يرجى إدخال اسم الزبون ورقم الهاتف.';
+          }
+          return;
+        }
+
+        const calc = calculateSummary();
+        const newOrder = {
+          id: 'ORD-' + Date.now().toString().slice(-6),
+          customerName,
+          phone,
+          blanketType: selectEl ? selectEl.value : 'حرام عادي (طبقة واحدة) — 2.00 د.أ',
+          qty: calc.qty,
+          total: calc.total,
+          ...calc.selected,
+          notes: notesEl ? notesEl.value.trim() : '',
+          stage: 'تم الاستلام',
+          rating: null,
+          media: [],
+          comments: [
+            {
+              author: 'النظام',
+              text: 'تم استلام طلبك بنجاح وبانتظار المعالجة.',
+              at: nowLabel()
+            }
+          ],
+          createdAt: nowLabel(),
+          updatedAt: Date.now()
+        };
+
+        state.orders.unshift(newOrder);
+        persistOrders();
+        renderCustomerOrders();
+
+        const pushed = await pushToCloud();
+        if (notice) {
+          if (pushed.ok) {
+            notice.className = 'notice ok';
+            notice.textContent = `تم إرسال الطلب #${newOrder.id} وحفظه في السحابة بنجاح.`;
+          } else {
+            notice.className = 'notice warn';
+            notice.textContent = `تم حفظ الطلب #${newOrder.id} محلياً، لكن تعذر رفعه للسحابة (${pushed.reason || 'تحقق من الاتصال'}).`;
+          }
+        }
+
+        if (nameEl) nameEl.value = '';
+        if (phoneEl) phoneEl.value = '';
+        if (notesEl) notesEl.value = '';
+        resetCatalogDefaults();
+        calculateSummary();
+      }
+
+      async function handleRateOrder(orderId, ratingValue) {
+        const rating = Number(ratingValue);
+        if (!Number.isFinite(rating) || rating < 1 || rating > 5) return;
+        const target = state.orders.find((item) => item.id === orderId);
+        if (!target) return;
+        target.rating = rating;
+        target.updatedAt = Date.now();
+        persistOrders();
+        renderCustomerOrders();
+        await pushToCloud();
+      }
+
+      async function handleCustomerComment(orderId) {
+        const input = $('inputCustomerComment-' + orderId);
+        if (!input) return;
+        const text = input.value.trim();
+        if (!text) return;
+        const target = state.orders.find((item) => item.id === orderId);
+        if (!target) return;
+        if (!Array.isArray(target.comments)) target.comments = [];
+        target.comments.push({
+          author: 'الزبون',
+          text,
+          at: nowLabel()
+        });
+        target.updatedAt = Date.now();
+        input.value = '';
+        persistOrders();
+        renderCustomerOrders();
+        await pushToCloud();
+      }
+
+      function initCustomerPortal() {
+        renderCatalogControls();
+        loadOrdersLocal();
+        calculateSummary();
+        renderCustomerOrders();
+
+        if ($('btnQtyMinus')) {
+          $('btnQtyMinus').addEventListener('click', () => {
+            const el = $('qtyInput');
+            if (!el) return;
+            const cur = parseInt(el.value, 10) || 1;
+            el.value = String(Math.max(1, cur - 1));
+            calculateSummary();
+          });
+        }
+
+        if ($('btnQtyPlus')) {
+          $('btnQtyPlus').addEventListener('click', () => {
+            const el = $('qtyInput');
+            if (!el) return;
+            const cur = parseInt(el.value, 10) || 1;
+            el.value = String(Math.min(100, cur + 1));
+            calculateSummary();
+          });
+        }
+
+        if ($('blanketType')) {
+          $('blanketType').addEventListener('change', calculateSummary);
+        }
+        if ($('qtyInput')) {
+          $('qtyInput').addEventListener('change', calculateSummary);
+          $('qtyInput').addEventListener('input', calculateSummary);
+        }
+        if ($('extrasContainer')) {
+          $('extrasContainer').addEventListener('change', calculateSummary);
+        }
+
+        if ($('orderForm')) {
+          $('orderForm').addEventListener('submit', handleOrderSubmit);
+        }
+
+        if ($('btnRefreshOrders')) {
+          $('btnRefreshOrders').addEventListener('click', async () => {
+            const res = await pullFromCloud();
+            const notice = $('orderSubmitNotice');
+            if (notice) {
+              notice.className = res.ok ? 'notice ok' : 'notice err';
+              notice.textContent = res.ok
+                ? `تم تحديث الطلبات من السحابة (العدد: ${res.count}).`
+                : `تعذر التحديث من السحابة (${res.reason || 'خطأ في الاتصال'}).`;
+            }
+          });
+        }
+
+        if ($('searchOrderInput')) {
+          $('searchOrderInput').addEventListener('input', renderCustomerOrders);
+        }
+
+        document.addEventListener('click', async (event) => {
+          const targetNode = event.target && event.target.nodeType === 1 ? event.target : (event.target && event.target.parentElement);
+          const el = targetNode && typeof targetNode.closest === 'function' ? targetNode.closest('[data-action]') : null;
+          if (!el) return;
+          const action = el.dataset.action;
+          const orderId = el.dataset.orderId;
+
+          if (action === 'rate-order') {
+            await handleRateOrder(orderId, el.dataset.rating);
+          } else if (action === 'comment-customer') {
+            await handleCustomerComment(orderId);
+          }
+        });
+
+        pullFromCloud();
+        setInterval(pullFromCloud, POLL_INTERVAL_MS);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initCustomerPortal);
+      } else {
+        initCustomerPortal();
+      }
+    })();
+  </script>
+</body>
+</html>
